@@ -1,0 +1,37 @@
+{
+  "name": "mentalok-workmarkdown",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build && mentalok-pack",
+    "validate": "mentalok-pack --validate",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@mentalok.io/app-sdk": "0.7.0",
+    "@uiw/react-md-editor": "4.2.8",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-markdown": "^10.1.0",
+    "rehype-katex": "^7.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "remark-parse": "^11.0.0",
+    "unified": "^11.0.5"
+  },
+  "devDependencies": {
+    "@types/hast": "^3.0.5",
+    "@types/mdast": "^4.0.4",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "playwright-core": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "typescript": "5.9.3",
+    "vite": "^7.3.0",
+    "vitest": "^4.0.0"
+  }
+}

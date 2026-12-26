@@ -1,0 +1,39 @@
+body { margin:0; background:var(--mentalok-background); color:var(--mentalok-text); font:14px var(--mentalok-font-family) }
+main { display:flex; flex-direction:column; height:100dvh }
+header, footer, [role=alert] { display:flex; align-items:center; gap:10px; padding:10px 16px; background:var(--mentalok-surface) }
+header span { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+header button, [role=alert] button { background:var(--mentalok-background); color:inherit; padding:6px 12px; border:1px solid var(--mentalok-border); border-radius:6px; cursor:pointer; white-space:nowrap }
+header button:last-child { background:var(--mentalok-accent); color:var(--mentalok-accent-foreground) }
+footer { justify-content:flex-end; font-size:12px; color:var(--mentalok-text-muted) }
+[role=alert] { color:var(--mentalok-danger) }
+main .w-md-editor { flex:1; min-width:0; min-height:0; border-radius:0 }
+.workspace {display:flex;flex:1;min-height:0}
+header {flex-wrap:wrap}
+nav {display:flex;gap:4px;padding:5px 12px;border-block:1px solid var(--mentalok-border)}
+nav button,aside button {color:inherit;background:none;border:0;border-radius:5px;padding:6px 10px;text-align:start;cursor:pointer}
+nav button:hover,aside button:hover,nav [aria-pressed=true] {color:var(--mentalok-accent);background:var(--mentalok-accent-soft)}
+aside {width:min(290px,40vw);padding:10px;border-inline-end:1px solid var(--mentalok-border);overflow:auto;overflow-wrap:anywhere}
+aside>button,aside label {display:block;width:100%;padding-block:8px}
+aside form {display:flex;align-items:center;gap:6px;margin-bottom:8px}
+aside input[name] {flex:1;min-width:0;padding:6px;background:var(--mentalok-background);color:inherit;border:1px solid var(--mentalok-border);border-radius:4px}
+aside small {color:var(--mentalok-text-muted)}
+.prose math {font-size:1.16em}
+.prose { overflow-wrap:anywhere; line-height:1.7; padding:0 14px }
+.prose pre { overflow:auto; background:var(--mentalok-surface); padding:12px }
+.prose table { border-collapse:collapse }
+.prose :is(td,th) { border:1px solid var(--mentalok-border); padding:4px 10px }
+header span {min-width:10ch}
+header button,nav button,aside button {min-height:30px;font:500 13px var(--mentalok-font-family)}
+nav,footer,aside form {flex-wrap:wrap}
+header button:not(:last-child):hover {background:var(--mentalok-hover)}
+:is(header,nav,aside) :focus-visible {outline:2px solid var(--mentalok-focus-ring);outline-offset:2px}
+main .w-md-editor {box-shadow:none}
+@media(max-width:540px){
+  header strong {display:none}
+  header span {flex-basis:100%;padding:2px 4px}
+  header,nav,footer {gap:4px;padding:6px 8px}
+  header button {padding-inline:8px}
+  header button:last-child {margin-inline-start:auto}
+  aside {box-sizing:border-box;padding:6px}
+  aside input[name] {flex-basis:100%}
+}

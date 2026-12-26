@@ -1,0 +1,23 @@
+{
+  "sdkVersion": 2,
+  "id": "mentalok.workmarkdown",
+  "name": "WorkMarkdown",
+  "icon": "icon.png",
+  "version": "0.1.0",
+  "runtime": {"type":"web","entry":"dist/index.html"},
+  "permissions": ["files","system","workflow","agent.tools"],
+  "fileAssociations": [{"extensions":[".md",".markdown",".mdown",".mkd"],"actions":["open"]}],
+  "tools": [
+    {"name":"read","description":"Empty input returns active document token. JSON {token,start?,limit?} reads unsaved Markdown, zero-based UTF-16, max 1024. Search large drafts first."},
+    {"name":"search","description":"Empty input gets token. JSON {token,query,start?} searches active unsaved Markdown literally for up to 20 UTF-16 offsets. Read ranges before editing."},
+    {"name":"outline","description":"Empty input gets token. JSON {token,start?} lists top-level ATX and Setext headings. Follow next using zero-based UTF-16 offsets."},
+    {"name":"edit","description":"Use fresh read JSON {token,revision,start,expected,replacement}; max 1024 each. Only applied confirms edit. Reread on conflict or timeout. No disk save."},
+    {"name":"section","description":"Read active heading and descendants. JSON {token,start,offset?,limit?}; start from outline, offset relative, max 1024. Follow next as offset."},
+    {"name":"insert_section","description":"Insert before outline start. JSON {token,revision,start,expected,replacement}; expected exact heading line; replacement ATX section ending LF, max 1024."},
+    {"name":"replace_section","description":"Replace exact section including descendants. JSON {token,revision,start,expected,replacement}. Read section first. ATX replacement, max 1024, keep trailing LF."},
+    {"name":"items","description":"List GFM table cells and checkboxes by UTF-16 start. JSON {token,start?}. Expected preview limited to 80; read full size before editing."},
+    {"name":"cell","description":"Edit one GFM cell. JSON {token,revision,start,expected,replacement} from fresh items/read. Single line, no pipes, max 1024. Verify using read."},
+    {"name":"check","description":"Set a GFM checkbox. JSON {token,revision,start,expected,checked} from fresh items; expected is exact marker, checked boolean. Reread on conflict."},
+    {"name":"result","description":"Fallback only for pending tickets: JSON {token,id} with original document token. Retry busy after 1s. On expiry reread; never replay edits blindly."}
+  ]
+}
