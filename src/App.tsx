@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Editor, {commands, type ICommand} from '@uiw/react-md-editor/nohighlight';
 import { getTheme, onThemeChange } from '@mentalok.io/app-sdk/web';
-import { blank, extensions } from './document';
+import { blank, documentLimit, extensions } from './document';
 import { hosted, session } from './session';
 import { execute } from './live';
 import { t,language } from './labels';
@@ -59,14 +59,14 @@ export default function App() {
     <section className="workspace">
       {panel && <StructurePanel mode={panel} doc={doc} jump={jump} edit={(op,args)=>{if(execute(editor,op,args).status!=='applied') warn(t.error);}}/>}
       <Editor value={doc.text} preview="preview" height="100%" visibleDragbar={false} highlightEnable={false} commands={tools} extraCommands={modes}
-        textareaProps={{maxLength:16000,'aria-label':t.source,placeholder:t.placeholder}}
+        textareaProps={{maxLength:documentLimit,'aria-label':t.source,placeholder:t.placeholder}}
         components={{preview:text=><Preview text={text}/>}}
         onChange={value=>{
           const text = value ?? '';
-          if (text.length > 16000) return warn(t.large);
+          if (text.length > documentLimit) return warn(t.large);
           if (text !== doc.text && doc.revision===editor.read().revision) editor.change({...doc,text,dirty:true});
         }}/>
     </section>
-    <footer>{doc.dirty ? t.dirty : 'Markdown'} · {doc.text.length.toLocaleString()} / 16,000</footer>
+    <footer>{doc.dirty ? t.dirty : 'Markdown'} · {doc.text.length.toLocaleString()} / {documentLimit.toLocaleString()}</footer>
   </main>;
 }

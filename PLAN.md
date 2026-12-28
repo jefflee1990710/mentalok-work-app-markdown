@@ -2,7 +2,7 @@
 
 ## 已實作
 - 以 `@uiw/react-md-editor` 編輯與切換預覽；GFM 預覽忽略 HTML，圖片及連結只展示文字，不執行文件腳本、不載入遠端資源。
-- 新增、開啟 `.md`、`.markdown`、`.mdown`、`.mkd`，支援桌面 `files.onOpen`、`pickOpen`、`pickSave`。替換未儲存內容前確認。獨立瀏覽器用選檔與下載。限 UTF-8、16,000 UTF-16 單位，換行正規化為 LF。
+- 新增、開啟 `.md`、`.markdown`、`.mdown`、`.mkd`，支援桌面 `files.onOpen`、`pickOpen`、`pickSave`。替換未儲存內容前確認。獨立瀏覽器用選檔與下載。限 UTF-8、128,000 UTF-16 單位，換行正規化為 LF。
 - 安裝版僅由可見的前景編輯器處理請求。未儲存內容保留在記憶體，不自動傳送全文，也不從 workflow 還原草稿。DEV 不提供 Agent 工具。
 - `read` 分頁讀取（最多 1,024 UTF-16 單位）、`search` 字面搜尋（20 筆）、`outline` 列出 ATX 標題（10 筆）。大型文件先搜尋再讀取。`edit` 在同一同步操作檢查最新 `revision`、零起算位置及非空原文，僅替換該段，回讀核對後才回報 `applied`，不寫入原檔。
 - `active-view` 僅允許主機授權的可見視窗以 `register` 取得工作，每 650 ms 更新一次，租約 5 秒。隱藏、關閉或切換文件時送出 `leave`；每次新增或開檔換新 token。唯讀、無擁有者或同時出現兩個有效 token 時拒絕執行。

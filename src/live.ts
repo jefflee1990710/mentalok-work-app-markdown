@@ -1,6 +1,6 @@
 /** @module workmarkdown/live — only the visible editor can resolve an agent ticket. */
 import { workflow } from '@mentalok.io/app-sdk/workflow';
-import type { Draft } from './document';
+import { documentLimit, type Draft } from './document';
 import { structured } from './structure';
 
 type Editor = { read():Draft; change(doc:Draft):void };
@@ -41,7 +41,7 @@ export function execute(editor:Editor, operation:string, args:Ticket['args']) {
   // Compare and commit in one synchronous turn. Never acknowledge a proposed value without reading back.
   if (args.revision !== revision || !text.startsWith(expected,start)) return {...info,status:'conflict'};
   const updated = text.slice(0,start) + replacement + text.slice(start+expected.length);
-  if (updated.length > 16000) return invalid;
+  if (updated.length > documentLimit) return invalid;
   editor.change({...current,text:updated,dirty:true});
   const after = editor.read();
   if (after.revision === revision || after.text !== updated || !after.dirty) return {status:'unverified'};
