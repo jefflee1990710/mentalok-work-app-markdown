@@ -19,6 +19,9 @@ try {
   await page.locator('article math').waitFor();
   await page.locator('article svg').waitFor();
   assert.equal(await page.locator('article img,article script').count(),0);
+  assert.equal(await page.locator('textarea').isVisible(),false);
+  await page.getByRole('button',{name:'分割'}).click();
+  await page.locator('textarea').waitFor();
   await page.locator('nav button').nth(0).click();
   await page.locator('aside button').nth(1).click();
   const source=page.locator('textarea');

@@ -58,7 +58,7 @@ export default function App() {
     <nav>{(['toc','tasks','tables'] as const).map(id=><button key={id} aria-pressed={panel===id} onClick={()=>setPanel(panel===id?null:id)}>{t[id]}</button>)}</nav>
     <section className="workspace">
       {panel && <StructurePanel mode={panel} doc={doc} jump={jump} edit={(op,args)=>{if(execute(editor,op,args).status!=='applied') warn(t.error);}}/>}
-      <Editor value={doc.text} height="100%" visibleDragbar={false} highlightEnable={false} commands={tools} extraCommands={modes}
+      <Editor value={doc.text} preview="preview" height="100%" visibleDragbar={false} highlightEnable={false} commands={tools} extraCommands={modes}
         textareaProps={{maxLength:16000,'aria-label':t.source,placeholder:t.placeholder}}
         components={{preview:text=><Preview text={text}/>}}
         onChange={value=>{
