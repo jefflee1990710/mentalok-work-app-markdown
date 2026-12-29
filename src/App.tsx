@@ -1,4 +1,5 @@
 'use client';
+import {agentActions} from '@mentalok.io/app-sdk/agent';
 /** @module workmarkdown/editor */
 import { useEffect, useRef, useState } from 'react';
 import Editor, {commands, type ICommand} from '@uiw/react-md-editor/nohighlight';
@@ -44,6 +45,22 @@ export default function App() {
   }
   return <main lang={language} data-color-mode={theme}>
     <header><strong>WorkMarkdown</strong><span title={doc.name}>{doc.dirty ? '● ' : ''}{doc.name}</span>
+      {hosted&&<button onMouseDown={e=>e.preventDefault()} onClick={()=>{
+        const area=document.querySelector<HTMLTextAreaElement>('.w-md-editor textarea');
+        const preview=document.querySelector('.workspace article.prose');
+        const selection=window.getSelection();
+        const rendered=selection&&!selection.isCollapsed&&preview?.contains(selection.anchorNode)&&preview.contains(selection.focusNode)?selection.toString():'';
+        const selected=area&&area.offsetWidth&&area.selectionStart!==area.selectionEnd;
+        const start=selected?area.selectionStart:0,end=selected?area.selectionEnd:doc.text.length;
+        agentActions({context:[{type:'selection',title:doc.name,range:rendered?'Preview':`${start}–${end}`,text:rendered||doc.text.slice(start,end)}],
+          actions:['Rewrite in Markdown. Return only the revised content.','Continue writing','Improve clarity','Make shorter','Expand with details','Translate','Summarize','Generate an outline','Convert to a Markdown table','Generate a checklist','Fix Markdown formatting'],insert:true,
+          // Rendered offsets do not correspond to Markdown syntax.
+          apply:rendered?undefined:(value,below)=>{
+            const text=doc.text.slice(0,below?end:start)+(below?'\n\n':'')+value+doc.text.slice(end);
+            if(editor.read().revision!==doc.revision||text.length>documentLimit||text.includes('\0'))throw Error('conflict');
+            editor.change({...doc,text,dirty:true});
+          }});
+      }}>AI</button>}
       <button onClick={()=>void act(editor.load(blank.name,new Uint8Array()))}>{t.create}</button>
       <button onClick={()=>hosted ? void act(editor.open()) : picker.current?.click()}>{t.open}</button>
       <input hidden ref={picker} type="file" accept={extensions.join(',')} onChange={e=>{

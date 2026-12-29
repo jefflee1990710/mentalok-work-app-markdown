@@ -3,9 +3,9 @@
   "id": "mentalok.workmarkdown",
   "name": "WorkMarkdown",
   "icon": "icon.png",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "runtime": {"type":"web","entry":"dist/index.html"},
-  "permissions": ["files","system","workflow","agent.tools"],
+  "permissions": ["files","system","workflow","agent.tools", "agent.draft", "agent.message", "agent.request"],
   "fileAssociations": [{"extensions":[".md",".markdown",".mdown",".mkd"],"actions":["open"]}],
   "tools": [
     {"name":"read","description":"Empty input returns active document token. JSON {token,start?,limit?} reads unsaved Markdown, zero-based UTF-16, max 1024. Search large drafts first."},
